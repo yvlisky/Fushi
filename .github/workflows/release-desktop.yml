@@ -650,6 +650,18 @@ jobs:
           mode: restore
           name: ${{ steps.native_store.outputs.mihon }}
           path: ${{ runner.temp }}\mihon-runtime
+- name: Fetch vendored jogamp jars
+        shell: pwsh
+        run: |
+          $files = @(
+            @{ Url = "https://github.com/hajisensai/Fushi/releases/download/vendored-binaries/3620c18536a8671f-gluegen-rt-2.5.0.jar"; Dest = "third_party/jogamp/org/jogamp/gluegen/gluegen-rt/2.5.0/gluegen-rt-2.5.0.jar" },
+            @{ Url = "https://github.com/hajisensai/Fushi/releases/download/vendored-binaries/245717cceabca264-jogl-all-2.5.0.jar"; Dest = "third_party/jogamp/org/jogamp/jogl/jogl-all/2.5.0/jogl-all-2.5.0.jar" }
+          )
+          foreach ($f in $files) {
+            New-Item -ItemType Directory -Force -Path (Split-Path $f.Dest) | Out-Null
+            if (-not (Test-Path $f.Dest)) { Invoke-WebRequest -Uri $f.Url -OutFile $f.Dest }
+            Get-Item $f.Dest | Select-Object FullName, Length
+          }
       - name: Bundle pinned Mihon desktop runtime
         shell: pwsh
         run: |
