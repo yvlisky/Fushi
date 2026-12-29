@@ -272,10 +272,11 @@ index 1635772..63987f5 100644
 diff --git a/build.gradle.kts b/build.gradle.kts
 --- a/build.gradle.kts
 +++ b/build.gradle.kts
-@@ -18,7 +18,35 @@
+@@ -18,7 +18,36 @@
          mavenCentral()
          google()
-         maven("https://github.com/Suwayomi/Suwayomi-Server/raw/android-jar/")
+-        maven("https://github.com/Suwayomi/Suwayomi-Server/raw/android-jar/")
++        maven("https://raw.githubusercontent.com/Suwayomi/Suwayomi-Server/3983289d9481a8ba99c0b16350b27f41364906a2/")
 -        maven("https://jogamp.org/deployment/maven")
 +        // org.jogamp:*:2.5.0 (pulled in transitively by kcef -> jcef, and really
 +        // loaded at runtime: KcefWebViewProvider renders via CefRendering.OFFSCREEN,
