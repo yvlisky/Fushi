@@ -692,6 +692,20 @@ jobs:
           mode: restore
           name: ${{ steps.native_store.outputs.galgame }}
           path: native\galgame_hook\dist
+- name: Fetch vendored LunaHook DLLs
+        shell: pwsh
+        run: |
+          $files = @(
+            @{ Url = "https://github.com/hajisensai/Fushi/releases/download/vendored-binaries/a159b93d15dd91a7-LunaHost64.dll"; Dest = "native/galgame_hook/third_party/lunahook/LunaHost64.dll" },
+            @{ Url = "https://github.com/hajisensai/Fushi/releases/download/vendored-binaries/5415a8da6ab7f0b0-LunaHook64.dll"; Dest = "native/galgame_hook/third_party/lunahook/LunaHook64.dll" },
+            @{ Url = "https://github.com/hajisensai/Fushi/releases/download/vendored-binaries/532eaf37d20a0db0-LunaHost32.dll"; Dest = "native/galgame_hook/third_party/lunahook/LunaHost32.dll" },
+            @{ Url = "https://github.com/hajisensai/Fushi/releases/download/vendored-binaries/78580d5108a7e47b-LunaHook32.dll"; Dest = "native/galgame_hook/third_party/lunahook/LunaHook32.dll" }
+          )
+          foreach ($f in $files) {
+            New-Item -ItemType Directory -Force -Path (Split-Path $f.Dest) | Out-Null
+            if (-not (Test-Path $f.Dest)) { Invoke-WebRequest -Uri $f.Url -OutFile $f.Dest }
+            Get-Item $f.Dest | Select-Object FullName, Length
+          }
       - name: Build and bundle galgame helper archives
         shell: pwsh
         run: |
