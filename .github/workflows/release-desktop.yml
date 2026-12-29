@@ -650,7 +650,7 @@ jobs:
           mode: restore
           name: ${{ steps.native_store.outputs.mihon }}
           path: ${{ runner.temp }}\mihon-runtime
-- name: Fetch vendored jogamp jars
+      - name: Fetch vendored jogamp jars
         shell: pwsh
         run: |
           $files = @(
