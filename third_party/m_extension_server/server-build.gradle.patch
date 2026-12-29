@@ -74,7 +74,8 @@ index f77332c..6b07a8a 100644
                          chapters = emptyList(),
                          fetchDetails = true,
                          fetchChapters = false,
-                     ).manga
+-                    ).manga
++                    ).manga()
 +            // Most legacy extensions return a fresh SManga from their details
 +            // parser. The Mihon host merges it into the catalogue item, whose
 +            // URL is the stable source identity. Preserve catalogue fields
@@ -108,7 +109,8 @@ index f77332c..6b07a8a 100644
          }
 @@ -283,6 +305,7 @@ object MihonInvoker {
                          fetchChapters = true,
-                     ).chapters
+-                    ).chapters
++                    ).chapters()
              chapters.onEach { chapter -> MihonMetadataCache.remember(source, chapter) }
 +                .map(SChapter::toJChapter)
          }
