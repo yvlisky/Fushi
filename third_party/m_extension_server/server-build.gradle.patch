@@ -272,7 +272,7 @@ index 1635772..63987f5 100644
 diff --git a/build.gradle.kts b/build.gradle.kts
 --- a/build.gradle.kts
 +++ b/build.gradle.kts
-@@ -18,7 +18,36 @@
+@@ -18,7 +18,35 @@
          mavenCentral()
          google()
 -        maven("https://github.com/Suwayomi/Suwayomi-Server/raw/android-jar/")
