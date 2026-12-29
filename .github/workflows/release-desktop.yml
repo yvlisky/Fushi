@@ -588,6 +588,14 @@ jobs:
       # 所以它绿不代表这条 release 路径绿——「CI 全绿」从来没覆盖过发布构建。
       #
       # -v 的日志量（本机实测约 2500 行）远小于「红了但不知道为什么」的代价。
+      - name: Fetch vendored ANGLE archive
+        shell: pwsh
+        run: |
+          $dest = "third_party/media_kit_libs_windows_video/vendored/ANGLE.7z"
+          if (-not (Test-Path $dest)) {
+            Invoke-WebRequest -Uri "https://github.com/alexmercerind/flutter-windows-ANGLE-OpenGL-ES/releases/download/v1.0.1/ANGLE.7z" -OutFile $dest
+          }
+          Get-Item $dest | Select-Object FullName, Length
       - name: Build Windows release
         working-directory: fushi
         run: >-
