@@ -692,7 +692,7 @@ jobs:
           mode: restore
           name: ${{ steps.native_store.outputs.galgame }}
           path: native\galgame_hook\dist
-- name: Fetch vendored LunaHook DLLs
+      - name: Fetch vendored LunaHook DLLs
         shell: pwsh
         run: |
           $files = @(
