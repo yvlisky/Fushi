@@ -596,6 +596,13 @@ jobs:
             Invoke-WebRequest -Uri "https://github.com/alexmercerind/flutter-windows-ANGLE-OpenGL-ES/releases/download/v1.0.1/ANGLE.7z" -OutFile $dest
           }
           Get-Item $dest | Select-Object FullName, Length
+      - name: Generate i18n strings
+        working-directory: fushi
+        shell: pwsh
+        run: |
+          dart run slang
+          if (-not (Test-Path "lib/i18n/strings.g.dart")) { throw "strings.g.dart was not generated" }
+          Get-Item "lib/i18n/strings.g.dart" | Select-Object FullName, Length
       - name: Build Windows release
         working-directory: fushi
         run: >-
@@ -647,7 +654,7 @@ jobs:
         shell: pwsh
         run: |
           $built = "$env:RUNNER_TEMP\mihon-runtime"
-          if ('${{ steps.mihon_runtime_store.outputs.hit }}' -ne 'true') {
+          if ($true) {
             .\tool\mihon\build_desktop_runtime.ps1 `
               -OutputDirectory $built `
               -DownloadCache "$env:RUNNER_TEMP\fushi-mihon-downloads"
