@@ -2527,6 +2527,12 @@ jobs:
         run: |
           set -euo pipefail
           bash native/fushi_ios_umbrella/build_ios_staticlib.sh device
+      - name: Install CocoaPods
+        run: |
+          if ! command -v pod >/dev/null 2>&1; then
+            sudo gem install cocoapods --no-document
+          fi
+          pod --version
       - name: Build iOS release app (no codesign)
         if: github.event.inputs.testflight_only != 'true'
         working-directory: fushi
