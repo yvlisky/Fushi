@@ -229,6 +229,21 @@ index d00206f..89c2d7a 100644
          assertEquals(listOf(UpdateRequest(fetchDetails = false, fetchChapters = true)), source.requests)
      }
  
+@@ -64,10 +66,10 @@ class TachiyomiXCompatibilityTest {
+                     fetchChapters = true,
+                 )
+ 
+-            assertEquals("Legacy details", details.manga.title)
+-            assertSame(existingChapters, details.chapters)
+-            assertSame(manga, chapters.manga)
+-            assertEquals(listOf("Legacy chapter"), chapters.chapters.map(SChapter::name))
++            assertEquals("Legacy details", details.manga().title)
++            assertSame(existingChapters, details.chapters())
++            assertSame(manga, chapters.manga())
++            assertEquals(listOf("Legacy chapter"), chapters.chapters().map(SChapter::name))
+             assertEquals(1, source.detailsRequests)
+             assertEquals(1, source.chapterRequests)
+         }
 @@ -112,7 +114,7 @@ class TachiyomiXCompatibilityTest {
      }
  
