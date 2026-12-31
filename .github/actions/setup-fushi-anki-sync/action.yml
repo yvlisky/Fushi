@@ -72,7 +72,7 @@ runs:
           exit 1
         fi
         rm -rf "$dest"
-        unzip -q "$zip" -d "$dest"
+        if command -v unzip >/dev/null 2>&1; then unzip -q "$zip" -d "$dest"; else python -m zipfile -e "$zip" "$dest"; fi
         chmod +x "$dest/bin/$exe"
         bin_dir="$dest/bin"
         if command -v cygpath >/dev/null 2>&1; then
