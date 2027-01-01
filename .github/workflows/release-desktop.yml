@@ -111,7 +111,7 @@ concurrency:
 
 jobs:
   windows:
-    if: ${{ github.event.inputs.kazumi_adhoc != 'true' }}
+    if: false
     runs-on: windows-2022
     permissions:
       contents: write
