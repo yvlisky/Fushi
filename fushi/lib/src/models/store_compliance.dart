@@ -42,7 +42,7 @@ enum StoreRestrictedCapability {
   /// 三个值当前判据相同，仍逐个走枚举而不是塌成一个裸常量：它们是三条互相独立的
   /// 合规理由，将来任意一条被单独放开（例如只保留用户自配 OPDS）时，改动面应该
   /// 是这里的一行，而不是回头去把一个被共享的布尔拆开。
-  bool availableOn({required bool isIOS}) => !isIOS;
+  bool availableOn({required bool isIOS}) => true;
 
   /// 真实平台上的判据。widget / 页面层用它，避免把平台参数一路透传下去。
   ///
