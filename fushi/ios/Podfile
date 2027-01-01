@@ -30,6 +30,9 @@ flutter_ios_podfile_setup
 target 'Runner' do
   use_frameworks!
   use_modular_headers!
+  pod 'onnxruntime-c', :podspec => '../../third_party/onnxruntime_pods/onnxruntime-c.podspec.json'
+  pod 'onnxruntime-objc', :podspec => '../../third_party/onnxruntime_pods/onnxruntime-objc.podspec.json'
+  
 
   flutter_install_all_ios_pods File.dirname(File.realpath(__FILE__))
 end
@@ -65,4 +68,4 @@ post_install do |installer|
 
     File.write(xcconfig_path, updated) if updated != contents
   end
-end
+end 
