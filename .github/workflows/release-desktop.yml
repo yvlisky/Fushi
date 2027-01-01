@@ -1024,7 +1024,7 @@ jobs:
           retention-days: 14
 
   macos:
-    if: ${{ github.event.inputs.kazumi_adhoc != 'true' }}
+    if: false
     runs-on: macos-latest
     permissions:
       contents: write
