@@ -1807,8 +1807,8 @@ jobs:
         run: |
           if ! command -v pod >/dev/null 2>&1; then
             sudo gem install cocoapods --no-document
-         fi
-         pod --version
+           fi
+           pod --version
       # TODO-1208: cache CocoaPods spec repos + downloaded pod source and the
       # generated Pods dirs. Keyed on the Podfile.lock/pubspec.lock so a pod bump
       # invalidates it; CocoaPods re-installs on a mismatch, and a miss just
