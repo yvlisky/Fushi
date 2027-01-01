@@ -1,0 +1,35 @@
+{
+  "name": "onnxruntime-objc",
+  "version": "1.23.0",
+  "summary": "ONNX Runtime Objective-C Package",
+  "description": "ONNX Runtime Objective-C Package provides the ONNX Runtime Objective-C API for iOS and macOS.",
+  "homepage": "https://github.com/microsoft/onnxruntime",
+  "license": {
+    "type": "MIT",
+    "file": "LICENSE"
+  },
+  "authors": "Microsoft",
+  "source": {
+    "http": "https://github.com/hajisensai/Fushi/releases/download/onnxruntime-mirror-1.23.0/pod-archive-7f9cc40db0d5c1d9f39d1a0b8c53b4d0d3b9d1b6.zip",
+    "sha256": "7f9cc40db0d5c1d9f39d1a0b8c53b4d0d3b9d1b6"
+  },
+  "platforms": {
+    "ios": "15.1",
+    "osx": "10.15"
+  },
+  "dependencies": {
+    "onnxruntime-c": [
+      "1.23.0"
+    ]
+  },
+  "source_files": "objectivec/include/*.h",
+  "xcconfig": {
+    "CLANG_CXX_LANGUAGE_STANDARD": "c++17",
+    "CLANG_CXX_LIBRARY": "libc++"
+  },
+  "frameworks": "Foundation",
+  "libraries": "c++",
+  "pod_target_xcconfig": {
+    "EXCLUDED_ARCHS[sdk=iphonesimulator*]": "x86_64"
+  }
+}
