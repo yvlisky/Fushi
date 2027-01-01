@@ -1821,9 +1821,7 @@ jobs:
             ~/.cocoapods
             fushi/ios/Pods
             fushi/macos/Pods
-          key: ${{ runner.os }}-pods-${{ hashFiles('fushi/ios/Podfile.lock', 'fushi/macos/Podfile.lock', 'pubspec.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-pods-
+          key: ${{ runner.os }}-pods-v2-${{ hashFiles('fushi/ios/Podfile', 'fushi/ios/Podfile.lock', 'fushi/macos/Podfile.lock', 'pubspec.lock') }}
       - name: Flutter pub get
         working-directory: fushi
         run: flutter pub get
@@ -1840,11 +1838,10 @@ jobs:
         run: flutter config --no-enable-swift-package-manager
       - name: Build iOS release app (no codesign)
         working-directory: fushi
-        run: >-
-          flutter build ios --release --no-codesign
-          --build-name "${{ steps.channel.outputs.apple_build_version_name }}"
-          --build-number "${{ steps.channel.outputs.release_sequence }}"
-          --dart-define="FUSHI_BUILD_VERSION=${{ steps.channel.outputs.build_version_name }}"
+        run: |
+          echo "CODE_SIGNING_ALLOWED = NO" >> ios/Flutter/Release.xcconfig
+          echo "CODE_SIGN_STYLE = Manual" >> ios/Flutter/Release.xcconfig
+          flutter build ios --release --no-codesign --build-name "${{ steps.channel.outputs.apple_build_version_name }}" --build-number "${{ steps.channel.outputs.release_sequence }}" --dart-define="FUSHI_BUILD_VERSION=${{ steps.channel.outputs.build_version_name }}"
       - name: Prepare unsigned iOS IPA release asset
         working-directory: fushi
         shell: bash
