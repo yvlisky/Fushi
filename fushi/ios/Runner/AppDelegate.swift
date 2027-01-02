@@ -10,6 +10,10 @@ import Flutter
   private var initialUrl: String?
   private var urlEventSink: FlutterEventSink?
   private var ankiMobileMediaBackgroundTask: UIBackgroundTaskIdentifier = .invalid
+  /// Aidoku 运行时调用的串行后台队列：wasm 执行可能跑满 Dart 侧的 30 秒超时，
+  /// 绝不能占主线程；串行保证一次只跑一个命令（与桌面 sidecar 的单进程语义一致）。
+  private let aidokuRuntimeQueue = DispatchQueue(
+    label: "app.fushi.reader.aidoku-runtime", qos: .userInitiated)
   private var challengeBrowser: FushiChallengeBrowser?
 
   // TODO-057: brightness override applied during a video session. We snapshot
@@ -150,6 +154,73 @@ import Flutter
         result(Self.currentInstallSource())
       default:
         result(FlutterMethodNotImplemented)
+      }
+    }
+  
+    // Aidoku 扩展运行时（与桌面 sidecar 同一份 Rust 代码，静态链进 Runner，
+    // 见 ios/build_aidoku_runtime.sh）。Dart 侧送来与桌面完全相同的 JSON 请求
+    // 字典，这里序列化后交给 fushi_aidoku_invoke，响应 JSON 再解析回字典；
+    // host 返回错误信封（ok:false）时转成 FlutterError，details 带整个信封，
+    // Dart 侧据 code / challengeUrl 决定是否弹 Cloudflare 解题页。
+    let aidokuRuntimeChannel = FlutterMethodChannel(
+      name: "app.fushi.reader/aidoku_runtime",
+      binaryMessenger: binaryMessenger)
+    aidokuRuntimeChannel.setMethodCallHandler { [weak self] (call, result) in
+      guard call.method == "invoke" else {
+        result(FlutterMethodNotImplemented)
+        return
+      }
+      guard let request = call.arguments as? [String: Any],
+        JSONSerialization.isValidJSONObject(request),
+        let requestData = try? JSONSerialization.data(withJSONObject: request),
+        let requestJson = String(data: requestData, encoding: .utf8)
+      else {
+        result(
+          FlutterError(
+            code: "INVALID_ARGUMENT",
+            message: "Aidoku runtime request must be a JSON object",
+            details: nil))
+        return
+      }
+      guard let self else {
+        result(
+          FlutterError(
+            code: "RUNTIME_MISSING",
+            message: "Aidoku runtime host is gone",
+            details: nil))
+        return
+      }
+      self.aidokuRuntimeQueue.async {
+        let responsePointer = requestJson.withCString { pointer in
+          fushi_aidoku_invoke(pointer)
+        }
+        defer { fushi_aidoku_string_free(responsePointer) }
+        let response: [String: Any]? =
+          responsePointer.flatMap { String(cString: $0) }
+          .flatMap { $0.data(using: .utf8) }
+          .flatMap {
+            (try? JSONSerialization.jsonObject(with: $0)) as? [String: Any]
+          }
+        DispatchQueue.main.async {
+          guard let response else {
+            result(
+              FlutterError(
+                code: "RUNTIME_ERROR",
+                message: "Aidoku runtime returned no parseable response",
+                details: nil))
+            return
+          }
+          if (response["ok"] as? Bool) == true {
+            result(response)
+          } else {
+            result(
+              FlutterError(
+                code: response["code"] as? String ?? "RUNTIME_ERROR",
+                message: response["message"] as? String
+                  ?? "Aidoku runtime failed",
+                details: response))
+          }
+        }
       }
     }
   }
