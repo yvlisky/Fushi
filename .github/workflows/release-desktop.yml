@@ -1836,6 +1836,13 @@ jobs:
       # Flutter 3.44's experimental SPM integration here too. (TODO-1129)
       - name: Disable experimental Swift Package Manager (CocoaPods-managed iOS)
         run: flutter config --no-enable-swift-package-manager
+      - name: Generate i18n strings
+        working-directory: fushi
+        shell: bash
+        run: |
+          dart run slang
+          if [ ! -f "lib/i18n/strings.g.dart" ]; then echo "::error::strings.g.dart was not generated"; exit 1; fi
+          ls -l "lib/i18n/strings.g.dart"
       - name: Build iOS release app (no codesign)
         working-directory: fushi
         run: |
