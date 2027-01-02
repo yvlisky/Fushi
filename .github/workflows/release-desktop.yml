@@ -1843,6 +1843,10 @@ jobs:
           dart run slang
           if [ ! -f "lib/i18n/strings.g.dart" ]; then echo "::error::strings.g.dart was not generated"; exit 1; fi
           ls -l "lib/i18n/strings.g.dart"
+      - name: Install Rust toolchain for physical iOS devices
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-ios
       - name: Build iOS release app (no codesign)
         working-directory: fushi
         run: |
